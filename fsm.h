@@ -25,8 +25,8 @@ typedef struct FSM FSM;
 typedef struct
 {
     void (*enter)(FSM *fsm);
-    void (*update)(FSM *fsm, float dt);
-    void (*physics)(FSM const *fsm, float fixed_dt);
+    void (*update)(FSM *fsm, const float dt);
+    void (*physics)(FSM const *fsm, const float fixed_dt);
     void (*render)(FSM const *fsm);
     void (*exit)(FSM *fsm);
 } FSMState;
