@@ -53,3 +53,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+.clang-format
+.clangd
+number-guessing
+main.c
