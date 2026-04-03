@@ -1,0 +1,3 @@
+- [ ] Add a bunch of consts
+- [ ] Exit function isn't great since it won't call every function.
+- [ ] May be better to have an array of FSM states with an enum to access it?
