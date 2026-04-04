@@ -14,7 +14,7 @@ A single-header file implementation of a [finite state machine](https://en.wikip
 
 ## Usage
 
-Copy and paste fsm.h wherever your headers go in your codebase and you are good to go. You do need to define an implementation once, and you can do that with `#define FSM_IMPLEMENTATION`. There is an example in the [Example](#example-guess-the-number-1-100) below.
+Copy and paste [fsm.h](./fsm.h) wherever your headers go in your codebase and you are good to go. You do need to define an implementation once, and you can do that with `#define FSM_IMPLEMENTATION`. There is an example in the [Example](#example-guess-the-number-1-100) below.
 
 
 ## Example: Guess the Number (1-100)
