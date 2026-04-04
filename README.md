@@ -41,15 +41,12 @@ typedef struct
 
 void empty_render(const FSM *f);
 void empty_physics(const FSM *f, const float dt);
-
 void menu_enter(FSM *f);
-void menu_update(FSM *f, float dt);
-
+void menu_tick(FSM *f, float dt);
 void playing_enter(FSM *f);
-void playing_update(FSM *f, float dt);
-
+void playing_tick(FSM *f, float dt);
 void win_enter(FSM *f);
-void win_update(FSM *f, float dt);
+void win_tick(FSM *f, float dt);
 
 int main(void)
 {
@@ -57,22 +54,22 @@ int main(void)
 
     FSMState const menu = {
         .on_enter = menu_enter,
-        .physics = empty_physics,
-        .update = menu_update,
+        .physics_tick = empty_physics,
+        .tick = menu_tick,
         .render = empty_render,
     };
 
     FSMState const playing = {
         .on_enter = playing_enter,
-        .physics = empty_physics,
-        .update = playing_update,
+        .physics_tick = empty_physics,
+        .tick = playing_tick,
         .render = empty_render,
     };
 
     FSMState const win = {
         .on_enter = win_enter,
-        .physics = empty_physics,
-        .update = win_update,
+        .physics_tick = empty_physics,
+        .tick = win_tick,
         .render = empty_render,
     };
 
@@ -111,7 +108,7 @@ void menu_enter(FSM *f)
     printf("Press enter to play.\n");
 }
 
-void menu_update(FSM *f, float dt)
+void menu_tick(FSM *f, float dt)
 {
     Game *g = f->ctx;
     getchar();
@@ -129,7 +126,7 @@ void playing_enter(FSM *f)
     printf("\nI'm thinking of a number between 1 and 100.\n");
 }
 
-void playing_update(FSM *f, float dt)
+void playing_tick(FSM *f, float dt)
 {
     Game *g = f->ctx;
     int guess;
@@ -164,7 +161,7 @@ void win_enter(FSM *f)
     printf("Press enter to play again, or type 'q' to quit.\n");
 }
 
-void win_update(FSM *f, float dt)
+void win_tick(FSM *f, float dt)
 {
     Game *g = f->ctx;
     int c = getchar();
@@ -213,7 +210,7 @@ Sets the target framerate, which is used to derive `FSM_PHYSICS_DT`. Defaults to
 
 ### FSM_PHYSICS_DT
 
-The fixed timestep used for physics updates. Defaults to `(1.0f / FSM_TARGET_FPS)`. Override if you want a physics rate independent of the target framerate.
+The fixed timestep used for physics ticks. Defaults to `(1.0f / FSM_TARGET_FPS)`. Override if you want a physics rate independent of the target framerate.
 
 ```c
 #define FSM_PHYSICS_DT (1.0f / 120.0f)
@@ -223,7 +220,7 @@ The fixed timestep used for physics updates. Defaults to `(1.0f / FSM_TARGET_FPS
 
 ### FSM_MAX_FRAME_TIME
 
-Maximum `dt` passed to update and the physics accumulator. Frames that exceed this slow down. Defaults to `0.25f`.
+Maximum `dt` passed to `tick` and the physics accumulator. Frames that exceed this slow down. Defaults to `0.25f`.
 
 ```c
 #define FSM_MAX_FRAME_TIME 0.125f

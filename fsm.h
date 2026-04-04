@@ -26,8 +26,8 @@ typedef struct FSM FSM;
 typedef struct
 {
     void (*on_enter)(FSM *fsm);
-    void (*physics)(const FSM *fsm, const float fixed_dt);
-    void (*update)(FSM *fsm, const float dt);
+    void (*physics_tick)(const FSM *fsm, const float fixed_dt);
+    void (*tick)(FSM *fsm, const float dt);
     void (*render)(const FSM *fsm);
     void (*on_exit)(FSM *fsm);
 } FSMState;
@@ -132,8 +132,8 @@ void fsm_shutdown(FSM *fsm)
 void fsm_tick(FSM *fsm, float dt)
 {
     FSM_ASSERT(fsm->current);
-    FSM_ASSERT(fsm->current->update);
-    FSM_ASSERT(fsm->current->physics);
+    FSM_ASSERT(fsm->current->tick);
+    FSM_ASSERT(fsm->current->physics_tick);
     FSM_ASSERT(fsm->current->render);
 
     const float clamped = __fsm_min(FSM_MAX_FRAME_TIME, dt);
@@ -141,11 +141,11 @@ void fsm_tick(FSM *fsm, float dt)
     fsm->physics_accumulator += clamped;
     while (fsm->physics_accumulator >= FSM_PHYSICS_DT)
     {
-        fsm->current->physics(fsm, FSM_PHYSICS_DT);
+        fsm->current->physics_tick(fsm, FSM_PHYSICS_DT);
         fsm->physics_accumulator -= FSM_PHYSICS_DT;
     }
 
-    fsm->current->update(fsm, clamped);
+    fsm->current->tick(fsm, clamped);
     fsm->current->render(fsm);
 }
 
