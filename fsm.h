@@ -8,14 +8,14 @@
  *   In all other files, just:
  *   #include "fsm.h"
  *
- * Each state must define update, physics, and render.
+ * Each state must define tick, physics_tick, and render.
  * on_enter and on_exit are optional.
  *
  * Optionally define before including:
  *   #define FSM_ASSERT s_assert                      (default: assert)
  *   #define FSM_TARGET_FPS 60                        (default, derives physics dt)
  *   #define FSM_PHYSICS_DT (1.0f / FSM_TARGET_FPS)   (override if needed)
- *   #define FSM_MAX_FRAME_TIME 0.25f                  (clamps dt to prevent spiral)
+ *   #define FSM_MAX_FRAME_TIME 0.25f                 (clamps dt to prevent spiral)
  */
 
 #ifndef FSM_H
