@@ -4,8 +4,6 @@ A single-header file implementation of a finite state machine in C11. The primar
 
 ## Index
 
-## Index
-
 - [Usage](#usage)
 - [Example: Guess the Number (1-100)](#example-guess-the-number-1-100)
 - [Configuration](#configuration)
