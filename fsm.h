@@ -70,11 +70,6 @@ void fsm_tick(FSM *fsm, float dt);
 #define FSM_MAX_FRAME_TIME 0.25f
 #endif
 
-static float __fsm_min(float a, float b)
-{
-    return a < b ? a : b;
-}
-
 void fsm_init(FSM *fsm, FSMState const *initial, void *ctx)
 {
     FSM_ASSERT(initial);
@@ -136,7 +131,7 @@ void fsm_tick(FSM *fsm, float dt)
     FSM_ASSERT(fsm->current->physics_tick);
     FSM_ASSERT(fsm->current->render);
 
-    const float clamped = __fsm_min(FSM_MAX_FRAME_TIME, dt);
+    const float clamped = FSM_MAX_FRAME_TIME < dt ? FSM_MAX_FRAME_TIME : dt;
 
     fsm->physics_accumulator += clamped;
     while (fsm->physics_accumulator >= FSM_PHYSICS_DT)
