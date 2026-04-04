@@ -1,6 +1,6 @@
 # fsm.h
 
-A single-header file implementation of a finite state machine in C11. The primary use case here is for games, which is why there is a `dt` arg in `tick`, and that is also why the function is named `tick` instead of `update`.
+A single-header file implementation of a [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine) in C11. The primary use case is for games.
 
 ## Index
 
