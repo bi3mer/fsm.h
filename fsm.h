@@ -30,18 +30,18 @@ typedef struct
     void (*tick)(FSM *fsm, const float dt);
     void (*render)(const FSM *fsm);
     void (*on_exit)(FSM *fsm);
-} FSMState;
+} FSM_State;
 
 struct FSM
 {
-    const FSMState *current;
-    const FSMState *previous;
+    const FSM_State *current;
+    const FSM_State *previous;
     void *ctx;
     float physics_accumulator;
 };
 
-void fsm_init(FSM *fsm, FSMState const *initial, void *ctx);
-void fsm_transition(FSM *fsm, FSMState const *next);
+void fsm_init(FSM *fsm, FSM_State const *initial, void *ctx);
+void fsm_transition(FSM *fsm, FSM_State const *next);
 void fsm_revert(FSM *fsm);
 void fsm_shutdown(FSM *fsm);
 void fsm_tick(FSM *fsm, float dt);
@@ -70,7 +70,7 @@ void fsm_tick(FSM *fsm, float dt);
 #define FSM_MAX_FRAME_TIME 0.25f
 #endif
 
-void fsm_init(FSM *fsm, FSMState const *initial, void *ctx)
+void fsm_init(FSM *fsm, FSM_State const *initial, void *ctx)
 {
     FSM_ASSERT(initial);
 
@@ -85,7 +85,7 @@ void fsm_init(FSM *fsm, FSMState const *initial, void *ctx)
     }
 }
 
-void fsm_transition(FSM *fsm, FSMState const *next)
+void fsm_transition(FSM *fsm, FSM_State const *next)
 {
     FSM_ASSERT(fsm->current);
     FSM_ASSERT(next);
