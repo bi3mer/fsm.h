@@ -95,12 +95,8 @@ int main(void)
 ////////////////////////////////////////////////////////////////////////////////
 // Implementations
 ////////////////////////////////////////////////////////////////////////////////
-void empty_render(const FSM *f)
-{
-}
-void empty_physics(const FSM *f, const float dt)
-{
-}
+void empty_render(const FSM *f) {}
+void empty_physics(const FSM *f, const float dt) {}
 
 //
 // State - menu
